@@ -1,11 +1,18 @@
-export function getSupabasePublicConfig(): { url: string; key: string } | null {
+export function getSupabasePublicConfig(): {
+  url: string;
+  key: string;
+} {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+
   const key =
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim();
+
   if (!url || !key) {
-    console.error("Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY");
-    return null;
+    throw new Error(
+      "Missing Supabase configuration. Please set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY."
+    );
   }
+
   return { url, key };
 }
