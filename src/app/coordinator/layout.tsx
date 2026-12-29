@@ -1,7 +1,10 @@
-import { requireRole } from "@/lib/auth/require-role";
+﻿import { requireRole } from "@/lib/auth/require-role";
 import { signOut } from "@/lib/auth/actions";
 import { DashboardShell } from "@/components/layout/DashboardShell";
 import { LayoutDashboard, FileBarChart } from "lucide-react";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export default async function CoordinatorLayout({
   children,
@@ -31,3 +34,5 @@ export default async function CoordinatorLayout({
     </DashboardShell>
   );
 }
+
+

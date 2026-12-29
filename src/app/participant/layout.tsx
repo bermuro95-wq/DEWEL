@@ -1,4 +1,4 @@
-import { requireRole } from "@/lib/auth/require-role";
+﻿import { requireRole } from "@/lib/auth/require-role";
 import { signOut } from "@/lib/auth/actions";
 import { DashboardShell } from "@/components/layout/DashboardShell";
 import {
@@ -10,6 +10,9 @@ import {
   ClipboardList,
   LogOut,
 } from "lucide-react";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export default async function ParticipantLayout({
   children,
@@ -40,3 +43,5 @@ export default async function ParticipantLayout({
     </DashboardShell>
   );
 }
+
+
