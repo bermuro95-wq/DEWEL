@@ -1,0 +1,3 @@
+"use client";
+import{useState,useTransition}from"react";import{sendQueuedNotification}from"@/lib/notifications/actions";
+export function NotificationSendButton({id}:{id:string}){const[busy,start]=useTransition();const[msg,setMsg]=useState("");return <div className="flex flex-col items-start gap-1"><button disabled={busy} onClick={()=>start(async()=>{const r=await sendQueuedNotification(id);setMsg(r.error||r.message||"Request completed.")})} className="rounded-lg bg-dewel-primary px-3 py-2 text-sm text-white disabled:opacity-50">{busy?"Sending…":"Send / retry"}</button>{msg&&<p aria-live="polite" className="max-w-52 text-xs text-dewel-neutral-600">{msg}</p>}</div>}

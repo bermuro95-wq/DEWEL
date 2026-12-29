@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dewel-navy: #102a43;
+  --dewel-teal: #0d9488;
+  --dewel-bg: #f7fafc;
+  --dewel-text: #172b4d;
+  --dewel-muted: #64748b;
+  --dewel-radius: 0.875rem;
+  --dewel-shadow: 0 8px 30px rgba(16, 42, 67, 0.06);
+}
+
+@layer base {
+  * {
+    @apply border-dewel-neutral-200;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply min-w-0 bg-dewel-neutral-50 text-dewel-neutral-900 antialiased;
+    overflow-x: hidden;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: rgba(13, 148, 136, 0.18);
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-dewel-teal-500;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-dewel-teal-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-dewel-teal-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dewel-teal-500 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border border-dewel-neutral-200 bg-white px-5 py-2.5 text-sm font-semibold text-dewel-navy shadow-sm transition hover:bg-dewel-neutral-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dewel-teal-500 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-dewel-navy transition hover:bg-dewel-neutral-100;
+  }
+
+  .card {
+    @apply rounded-2xl border border-dewel-neutral-200 bg-white p-6 shadow-card;
+  }
+
+  .card-hover {
+    @apply card transition duration-200 hover:-translate-y-0.5 hover:shadow-elevated;
+  }
+
+  .input-field {
+    @apply block w-full rounded-xl border border-dewel-neutral-200 bg-white px-3.5 py-2.5 text-sm text-dewel-neutral-900 placeholder:text-dewel-neutral-400 transition focus:border-dewel-teal-500 focus:outline-none focus:ring-2 focus:ring-dewel-teal-500/20 disabled:bg-dewel-neutral-50 disabled:text-dewel-neutral-500;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-dewel-neutral-700;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold tracking-tight text-dewel-navy sm:text-4xl;
+  }
+
+  .section-sub {
+    @apply mt-3 max-w-2xl text-base leading-relaxed text-dewel-neutral-500;
+  }
+
+  .kpi-card {
+    @apply rounded-2xl border border-dewel-neutral-200 bg-white p-5 shadow-card;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  .badge-teal {
+    @apply badge bg-dewel-teal-50 text-dewel-teal-700;
+  }
+
+  .badge-navy {
+    @apply badge bg-dewel-navy-100 text-dewel-navy-800;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
