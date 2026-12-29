@@ -1,67 +1,72 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
+import { signOut } from "@/lib/auth/actions";
+import { DashboardShell } from "@/components/layout/DashboardShell";
+import {
+  LayoutDashboard,
+  Users,
+  UserPlus,
+  Settings,
+  FileBarChart,
+  Building2,
+  Megaphone,
+  ClipboardList,
+  Bell,
+} from "lucide-react";
 
 export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const user = await getCurrentUser();
-  if (!user) {
+  let userLabel: string | null = "Admin";
+
+  try {
+    const user = await getCurrentUser();
+    if (!user) {
+      redirect("/login");
+    }
+    const ok =
+      user.roles.includes("super_admin") || user.roles.includes("dewel_admin");
+    if (!ok) {
+      redirect("/unauthorized");
+    }
+    userLabel = user.profile?.full_name || user.email || "Admin";
+  } catch (e) {
+    if (
+      e &&
+      typeof e === "object" &&
+      "digest" in e &&
+      String((e as { digest?: string }).digest || "").includes("NEXT_REDIRECT")
+    ) {
+      throw e;
+    }
+    console.error("Admin layout auth error:", e);
     redirect("/login");
   }
-  const isAdmin =
-    user.roles.includes("super_admin") || user.roles.includes("dewel_admin");
-  if (!isAdmin) {
-    redirect("/unauthorized");
-  }
 
-  const label = user.profile?.full_name || user.email || "Admin";
-  const links = [
-    { href: "/admin", name: "Dashboard" },
-    { href: "/admin/registrations", name: "Registrations" },
-    { href: "/admin/participants", name: "Participants" },
-    { href: "/admin/facilities", name: "Facilities" },
-    { href: "/admin/announcements", name: "Announcements" },
-    { href: "/admin/staff", name: "Staff" },
-    { href: "/admin/reports", name: "Reports" },
-    { href: "/admin/settings", name: "Settings" },
+  const nav = [
+    { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
+    { name: "Registrations", href: "/admin/registrations", icon: UserPlus },
+    { name: "Staff", href: "/admin/staff", icon: Users },
+    { name: "Participants", href: "/admin/participants", icon: Users },
+    { name: "Facilities", href: "/admin/facilities", icon: Building2 },
+    { name: "Announcements", href: "/admin/announcements", icon: Megaphone },
+    { name: "Reports", href: "/admin/reports", icon: FileBarChart },
+    { name: "Audit", href: "/admin/audit", icon: ClipboardList },
+    { name: "Notifications", href: "/admin/notifications", icon: Bell },
+    { name: "Settings", href: "/admin/settings", icon: Settings },
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-          <div>
-            <p className="text-sm font-bold text-slate-900">DEWEL Admin</p>
-            <p className="text-xs text-slate-500">{label}</p>
-          </div>
-          <div className="flex items-center gap-3">
-            <Link href="/" className="text-sm text-slate-600 hover:text-slate-900">
-              Home
-            </Link>
-            <Link
-              href="/clear-session"
-              className="rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white"
-            >
-              Sign out
-            </Link>
-          </div>
-        </div>
-        <nav className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 pb-3">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-teal-50"
-            >
-              {l.name}
-            </Link>
-          ))}
-        </nav>
-      </header>
-      <main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
-    </div>
+    <DashboardShell
+      title="DEWEL Admin"
+      subtitle="Administration"
+      nav={nav}
+      signOutAction={signOut}
+      userLabel={userLabel}
+    >
+      {children}
+    </DashboardShell>
   );
 }
