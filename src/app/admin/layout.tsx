@@ -1,3 +1,4 @@
+
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
 import { signOut } from "@/lib/auth/actions";
@@ -14,34 +15,47 @@ import {
   Bell,
 } from "lucide-react";
 
+// Admin pages require request-time authentication cookies.
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  let userLabel: string | null = "Admin";
+  let userLabel = "Admin";
 
   try {
     const user = await getCurrentUser();
+
     if (!user) {
       redirect("/login");
     }
-    const ok =
-      user.roles.includes("super_admin") || user.roles.includes("dewel_admin");
-    if (!ok) {
+
+    const isAdmin =
+      user.roles.includes("super_admin") ||
+      user.roles.includes("dewel_admin");
+
+    if (!isAdmin) {
       redirect("/unauthorized");
     }
+
     userLabel = user.profile?.full_name || user.email || "Admin";
-  } catch (e) {
+  } catch (error) {
+    // Next.js redirects must be allowed to propagate.
     if (
-      e &&
-      typeof e === "object" &&
-      "digest" in e &&
-      String((e as { digest?: string }).digest || "").includes("NEXT_REDIRECT")
+      error &&
+      typeof error === "object" &&
+      "digest" in error &&
+      String((error as { digest?: string }).digest || "").includes(
+        "NEXT_REDIRECT"
+      )
     ) {
-      throw e;
+      throw error;
     }
-    console.error("Admin layout auth error:", e);
+
+    console.error("Admin layout authentication error:", error);
     redirect("/login");
   }
 
