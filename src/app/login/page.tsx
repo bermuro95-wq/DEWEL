@@ -1,3 +1,4 @@
+
 import { getT } from "@/i18n";
 import { login, logout } from "../actions";
 import Logo from "@/components/logo";
@@ -10,7 +11,11 @@ const messages: Record<string, string> = {
   nodash: "Signed in. There is no dashboard for your role yet.",
 };
 
-export default async function Login({ searchParams }: { searchParams: Promise<{ m?: string }> }) {
+export default async function Login({
+  searchParams,
+}: {
+  searchParams: Promise<{ m?: string }>;
+}) {
   const tr = await getT();
   const { m = "" } = await searchParams;
   const ready = !!process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -20,19 +25,33 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
       <div className="auth-card">
         <div className="mb-6 flex flex-col items-center text-center">
           <Logo href="/" size="lg" priority />
-          <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900">{tr("Log in")}</h1>
-          <p className="mt-1 text-sm text-slate-500">Access your DEWEL workspace</p>
+
+          <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900">
+            {tr("Log in")}
+          </h1>
+
+          <p className="mt-1 text-sm text-slate-500">
+            Access your DEWEL workspace
+          </p>
         </div>
 
         {m && messages[m] ? (
-          <p role="status" className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          <p
+            role="status"
+            className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900"
+          >
             {messages[m]}
           </p>
         ) : null}
 
         {!ready ? (
-          <p role="status" className="mb-4 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">
-            Login is not configured yet. Set <code className="text-xs">NEXT_PUBLIC_SUPABASE_URL</code> to enable sign-in.
+          <p
+            role="status"
+            className="mb-4 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700"
+          >
+            Login is not configured yet. Set{" "}
+            <code className="text-xs">NEXT_PUBLIC_SUPABASE_URL</code> to enable
+            sign-in.
           </p>
         ) : null}
 
@@ -48,6 +67,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
               className="field"
             />
           </label>
+
           <label className="label">
             {tr("Password")}
             <input
@@ -59,30 +79,41 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
               className="field"
             />
           </label>
-          <button type="submit" className="btn w-full" disabled={!ready}>
+
+          <button
+            type="submit"
+            className="btn w-full"
+            disabled={!ready}
+          >
             {tr("Log in")}
           </button>
         </form>
 
-        <div className="mt-6 space-y-2 text-center text-sm">
+        <div className="mt-6 space-y-3 text-center text-sm">
           {ready && (
-            <Link href="/forgot" className="block font-medium text-teal-700 hover:text-teal-900">
+            <Link
+              href="/forgot"
+              className="block font-medium text-teal-700 hover:text-teal-900"
+            >
               {tr("Forgot password?")}
             </Link>
           )}
-          <Link href="/staff-apply" className="block text-slate-600 hover:text-slate-900">
-            Staff? Apply for access
-          </Link>
-          <Link href="/phone" className="block text-slate-600 hover:text-slate-900">
-            {tr("Log in with phone")}
-          </Link>
-          <Link href="/register" className="block font-medium text-slate-800 hover:text-teal-800">
-            New participant? Register
-          </Link>
+
+          <div className="border-t border-slate-100 pt-4">
+            <Link
+              href="/register"
+              className="font-medium text-slate-800 hover:text-teal-800"
+            >
+              New participant? Register
+            </Link>
+          </div>
         </div>
 
         {ready && m && m !== "failed" ? (
-          <form action={logout} className="mt-6 border-t border-slate-100 pt-4 text-center">
+          <form
+            action={logout}
+            className="mt-6 border-t border-slate-100 pt-4 text-center"
+          >
             <button type="submit" className="btn-ghost text-sm">
               Log out
             </button>
