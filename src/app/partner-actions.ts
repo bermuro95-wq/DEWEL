@@ -5,21 +5,33 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 
+const PartnerApplication = z.object({
+  organization_name: z.string().trim().min(2).max(200),
+  contact_name: z.string().trim().min(2).max(150),
+  email: z.email().max(254),
+  password: z.string().min(10).max(128),
+  confirm_password: z.string().min(10).max(128),
+}).refine((data) => data.password === data.confirm_password, {
+  message: "Passwords do not match.",
+  path: ["confirm_password"],
+});
+
 export async function applyPartner(f: FormData) {
-  const parsed = z.object({
-    organization_name: z.string().trim().min(2).max(200),
-    contact_name: z.string().trim().min(2).max(150),
-    email: z.email(),
-    password: z.string().min(10),
-  }).safeParse(Object.fromEntries(f));
+  const parsed = PartnerApplication.safeParse(Object.fromEntries(f));
 
   if (!parsed.success) redirect("/partner/apply?m=invalid");
 
-  const { organization_name, contact_name, email, password } = parsed.data;
+  const {
+    organization_name,
+    contact_name,
+    email,
+    password,
+  } = parsed.data;
+
   const db = await createClient();
 
   const { data, error } = await db.auth.signUp({
-    email,
+    email: email.toLowerCase(),
     password,
     options: {
       data: {
@@ -34,8 +46,6 @@ export async function applyPartner(f: FormData) {
     redirect("/partner/apply?m=failed");
   }
 
-  // When email confirmation is disabled, create the application immediately.
-  // When confirmation is required, the authentication callback will create it.
   if (data.session) {
     const { error: applicationError } = await db
       .from("partner_applications")
@@ -50,7 +60,9 @@ export async function applyPartner(f: FormData) {
     }
   }
 
-  redirect(data.session
-    ? "/partner/apply?m=done"
-    : "/partner/apply?m=check-email");
+  redirect(
+    data.session
+      ? "/partner/apply?m=done"
+      : "/partner/apply?m=check-email"
+  );
 }

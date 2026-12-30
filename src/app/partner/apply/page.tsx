@@ -1,10 +1,11 @@
 
 import { applyPartner } from "../../partner-actions";
+import PasswordInput from "@/components/password-input";
 
 const messages: Record<string, string> = {
   done: "Your partner application has been submitted. Wait for DEWEL administrator approval.",
   "check-email": "Your account has been created. Check your email and confirm your address to submit your application.",
-  invalid: "Please check your details. Your password must contain at least 10 characters.",
+  invalid: "Please check your details. Passwords must match and contain at least 10 characters.",
   failed: "Registration failed. The email may already be registered. Please try again.",
   application_failed: "Your account was created, but the application could not be saved. Please contact DEWEL support.",
 };
@@ -22,10 +23,12 @@ export default async function PartnerApply({
         <p className="text-sm font-semibold uppercase tracking-wide text-teal-700">
           DEWEL Healthcare Network
         </p>
-        <h1 className="mt-2 text-3xl font-bold">Healthcare facility partner application</h1>
+        <h1 className="mt-2 text-3xl font-bold">
+          Healthcare facility partner application
+        </h1>
         <p className="mt-2 text-sm text-slate-600">
-          Register your healthcare organization to apply to join the DEWEL partner network.
-          Your application must be reviewed by a DEWEL administrator.
+          Register your healthcare organization to apply to join the DEWEL
+          partner network. Your application must be reviewed by a DEWEL administrator.
         </p>
       </div>
 
@@ -36,12 +39,9 @@ export default async function PartnerApply({
       )}
 
       <form action={applyPartner} className="card space-y-4">
-        <div>
-          <label htmlFor="organization_name" className="mb-1 block text-sm font-medium">
-            Healthcare facility / organization name
-          </label>
+        <label className="block text-sm font-medium">
+          Healthcare facility / organization name
           <input
-            id="organization_name"
             name="organization_name"
             required
             minLength={2}
@@ -49,14 +49,11 @@ export default async function PartnerApply({
             className="field"
             placeholder="Enter organization name"
           />
-        </div>
+        </label>
 
-        <div>
-          <label htmlFor="contact_name" className="mb-1 block text-sm font-medium">
-            Contact person's full name
-          </label>
+        <label className="block text-sm font-medium">
+          Contact person's full name
           <input
-            id="contact_name"
             name="contact_name"
             required
             minLength={2}
@@ -64,36 +61,38 @@ export default async function PartnerApply({
             className="field"
             placeholder="Enter contact person's name"
           />
-        </div>
+        </label>
 
-        <div>
-          <label htmlFor="email" className="mb-1 block text-sm font-medium">
-            Email address
-          </label>
+        <label className="block text-sm font-medium">
+          Email address
           <input
-            id="email"
             name="email"
             type="email"
             required
+            maxLength={254}
+            autoComplete="email"
             className="field"
             placeholder="organization@example.com"
           />
-        </div>
+        </label>
 
-        <div>
-          <label htmlFor="password" className="mb-1 block text-sm font-medium">
-            Password
-          </label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            required
-            minLength={10}
-            className="field"
-            placeholder="At least 10 characters"
-          />
-        </div>
+        <PasswordInput
+          name="password"
+          label="Password"
+          autoComplete="new-password"
+          minLength={10}
+          maxLength={128}
+          placeholder="At least 10 characters"
+        />
+
+        <PasswordInput
+          name="confirm_password"
+          label="Confirm password"
+          autoComplete="new-password"
+          minLength={10}
+          maxLength={128}
+          placeholder="Enter your password again"
+        />
 
         <button type="submit" className="btn w-full">
           Submit partner application
@@ -101,7 +100,10 @@ export default async function PartnerApply({
       </form>
 
       <p className="text-sm text-slate-600">
-        Already registered? <a href="/login" className="font-semibold underline">Log in</a>
+        Already registered?{" "}
+        <a href="/login" className="font-semibold underline">
+          Log in
+        </a>
       </p>
     </main>
   );

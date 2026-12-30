@@ -2,6 +2,7 @@
 import { getT } from "@/i18n";
 import { login, logout } from "../actions";
 import Logo from "@/components/logo";
+import PasswordInput from "@/components/password-input";
 import Link from "next/link";
 
 const messages: Record<string, string> = {
@@ -68,17 +69,13 @@ export default async function Login({
             />
           </label>
 
-          <label className="label">
-            {tr("Password")}
-            <input
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              required
-              disabled={!ready}
-              className="field"
-            />
-          </label>
+          <PasswordInput
+            name="password"
+            label={tr("Password")}
+            autoComplete="current-password"
+            disabled={!ready}
+            placeholder="Enter your password"
+          />
 
           <button
             type="submit"
