@@ -1,0 +1,10 @@
+create role anon; create role authenticated; create schema auth;
+create table auth.users(id uuid primary key, raw_user_meta_data jsonb default '{}');
+create function auth.uid() returns uuid language sql as $$ select nullif(current_setting('test.uid',true),'')::uuid $$;
+grant usage on schema auth,public to authenticated;
+create schema storage;
+create table storage.buckets(id text,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
+create table storage.objects(bucket_id text,name text);
+alter table storage.objects enable row level security;
+grant usage on schema storage to authenticated; grant select,insert on storage.objects to authenticated;
+alter table auth.users add column email text;
