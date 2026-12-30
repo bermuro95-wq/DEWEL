@@ -109,6 +109,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
         <Link href="/admin/inbox" className="nav-link">Announcements and messages</Link>
         <Link href="/report" className="nav-link">Programme report</Link>
         <Link href="/messages" className="nav-link">Staff messages</Link>
+        <Link href="/admin/partners" className="nav-link">Healthcare partner applications</Link>
         <Link href="/admin/content" className="nav-link">Website content and facilities</Link>
       </div>
 

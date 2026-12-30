@@ -13,8 +13,15 @@ export async function login(f: FormData) {
   if (error) redirect("/login?m=failed");
   const { data: rows } = await db.from("user_roles").select("role").eq("user_id", data.user.id);
   const r: string[] = (rows ?? []).map((x) => x.role);
-  redirect(r.includes("dewel_admin") ? "/admin" : r.includes("participant") ? "/portal"
-    : r.some((x) => ["clinical_coordinator", "clinician", "nurse"].includes(x)) ? "/clinical" : r.includes("programme_coordinator") ? "/coordinator" : r.includes("super_admin") ? "/system" : "/login?m=nodash");
+  redirect(
+  r.includes("dewel_admin") ? "/admin"
+  : r.includes("participant") ? "/portal"
+  : r.includes("partner") ? "/partner"
+  : r.some((x) => ["clinical_coordinator", "clinician", "nurse"].includes(x)) ? "/clinical"
+  : r.includes("programme_coordinator") ? "/coordinator"
+  : r.includes("super_admin") ? "/system"
+  : "/login?m=nodash"
+);
 }
 export async function logout() {
   await (await createClient()).auth.signOut();
@@ -29,7 +36,19 @@ export async function register(f: FormData) {
   const byPhone = !email;
   if (byPhone && (process.env.PHONE_OTP_ENABLED !== "true" || !details.phone.startsWith("+"))) redirect("/register?m=invalid");
   const options = { data: { ...details, consent_version: "dev-draft" } };
-  const { error } = await db.auth.signUp(byPhone ? { phone: details.phone, password, options } : { email, password, options });
+  const { error } = await db.auth.signUp(
+  byPhone
+    ? { phone: details.phone, password, options }
+    : { email, password, options }
+);
+
+if (error) {
+  console.error("[DEWEL REGISTRATION ERROR]", {
+    code: error.code,
+    message: error.message,
+    status: error.status,
+  });
+}
   if (byPhone && !error) {
     (await cookies()).set("otp_phone", details.phone, { httpOnly: true, sameSite: "lax", maxAge: 600 });
     redirect("/phone?m=sent");
